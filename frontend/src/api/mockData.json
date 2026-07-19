@@ -1,0 +1,41 @@
+{
+  "_comment": "Dummy dataset for offline frontend testing. Mirrors the Django DB tables (users/customers/orders/payments) with RAW rows only — computed fields (order balance/status, customer totals, dashboard aggregates) are derived at runtime in mock.js exactly like the DRF serializers. Edit freely; reloading the page resets to this seed. Toggle with VITE_USE_MOCK (see frontend/.env.local).",
+
+  "users": [
+    { "id": 1, "username": "admin", "password": "admin123", "email": "admin@example.com", "first_name": "Aisha", "last_name": "Admin", "role": "ADMIN", "is_active": true },
+    { "id": 2, "username": "staff", "password": "staff123", "email": "staff@example.com", "first_name": "Sam", "last_name": "Staff", "role": "STAFF", "is_active": true },
+    { "id": 3, "username": "rekha", "password": "rekha123", "email": "rekha@example.com", "first_name": "Rekha", "last_name": "Nair", "role": "STAFF", "is_active": true },
+    { "id": 4, "username": "old_clerk", "password": "old12345", "email": "old@example.com", "first_name": "Old", "last_name": "Clerk", "role": "STAFF", "is_active": false }
+  ],
+
+  "customers": [
+    { "id": 1, "name": "Ramesh Kumar", "phone": "919876543210", "notes": "Regular customer, pays in EMIs.", "created_at": "2026-04-28T09:00:00Z" },
+    { "id": 2, "name": "Priya Sharma", "phone": "919812345678", "notes": "Prefers UPI. Always on time.", "created_at": "2026-05-02T10:30:00Z" },
+    { "id": 3, "name": "Auto Spares & Co", "phone": "919820011223", "notes": "Wholesale account. Large orders.", "created_at": "2026-03-15T08:15:00Z" },
+    { "id": 4, "name": "Sunita Devi", "phone": "917700990011", "notes": "", "created_at": "2026-06-20T14:45:00Z" },
+    { "id": 5, "name": "Modern Hardware", "phone": "919933445566", "notes": "Shop near market. Repeat orders.", "created_at": "2026-03-10T11:00:00Z" }
+  ],
+
+  "orders": [
+    { "id": 1, "customer": 1, "description": "Steel rods (2 tonnes)", "total_amount": "50000.00", "order_date": "2026-05-01", "created_at": "2026-05-01T09:15:00Z" },
+    { "id": 2, "customer": 2, "description": "Cement bags (60)", "total_amount": "18000.00", "order_date": "2026-06-10", "created_at": "2026-06-10T10:05:00Z" },
+    { "id": 3, "customer": 3, "description": "Engine parts assorted", "total_amount": "75000.00", "order_date": "2026-04-15", "created_at": "2026-04-15T08:40:00Z" },
+    { "id": 4, "customer": 3, "description": "Tyres (set of 8)", "total_amount": "32000.00", "order_date": "2026-07-05", "created_at": "2026-07-05T16:20:00Z" },
+    { "id": 5, "customer": 4, "description": "Wholesale groceries", "total_amount": "12000.00", "order_date": "2026-06-25", "created_at": "2026-06-25T15:00:00Z" },
+    { "id": 6, "customer": 5, "description": "Paint + power tools", "total_amount": "40000.00", "order_date": "2026-03-20", "created_at": "2026-03-20T11:30:00Z" },
+    { "id": 7, "customer": 5, "description": "Plywood sheets (30)", "total_amount": "22000.00", "order_date": "2026-07-12", "created_at": "2026-07-12T12:10:00Z" }
+  ],
+
+  "payments": [
+    { "id": 1, "order": 1, "amount": "10000.00", "payment_date": "2026-05-10", "note": "EMI 1 of 5 · cash", "created_at": "2026-05-10T09:20:00Z" },
+    { "id": 2, "order": 1, "amount": "10000.00", "payment_date": "2026-06-10", "note": "EMI 2 of 5 · cash", "created_at": "2026-06-10T09:25:00Z" },
+    { "id": 3, "order": 1, "amount": "10000.00", "payment_date": "2026-07-10", "note": "EMI 3 of 5 · UPI", "created_at": "2026-07-10T09:30:00Z" },
+    { "id": 4, "order": 2, "amount": "18000.00", "payment_date": "2026-06-12", "note": "Paid in full · UPI", "created_at": "2026-06-12T10:00:00Z" },
+    { "id": 5, "order": 3, "amount": "15000.00", "payment_date": "2026-04-20", "note": "Advance", "created_at": "2026-04-20T08:50:00Z" },
+    { "id": 6, "order": 3, "amount": "10000.00", "payment_date": "2026-05-25", "note": "Part payment", "created_at": "2026-05-25T13:15:00Z" },
+    { "id": 7, "order": 5, "amount": "5000.00", "payment_date": "2026-07-01", "note": "cash", "created_at": "2026-07-01T15:10:00Z" },
+    { "id": 8, "order": 6, "amount": "20000.00", "payment_date": "2026-03-25", "note": "50% advance", "created_at": "2026-03-25T11:45:00Z" },
+    { "id": 9, "order": 6, "amount": "20000.00", "payment_date": "2026-04-05", "note": "Balance cleared · cheque", "created_at": "2026-04-05T10:20:00Z" },
+    { "id": 10, "order": 7, "amount": "8000.00", "payment_date": "2026-07-14", "note": "Advance", "created_at": "2026-07-14T12:30:00Z" }
+  ]
+}
